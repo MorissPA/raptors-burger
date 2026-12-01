@@ -5,11 +5,22 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-# find dependencies
 find_package(ament_cmake REQUIRED)
-# uncomment the following section in order to fill in
-# further dependencies manually.
-# find_package(<dependency> REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(nav_msgs REQUIRED)
+
+
+add_executable(cmd_vel_publisher src/cmd_vel_publisher.cpp)
+ament_target_dependencies(cmd_vel_publisher rclcpp geometry_msgs)
+
+add_executable(odom_subscriber src/odom_subscriber.cpp)
+ament_target_dependencies(odom_subscriber rclcpp nav_msgs)
+
+install(TARGETS
+  cmd_vel_publisher 
+  odom_subscriber
+  DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
