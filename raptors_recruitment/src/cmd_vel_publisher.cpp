@@ -21,10 +21,6 @@
 
 using namespace std::chrono_literals;
 
-/* This example creates a subclass of Node and uses a fancy C++11 lambda
- * function to shorten the callback syntax, at the expense of making the
- * code somewhat more difficult to understand at first glance. */
-
 class CmdVelPublisher : public rclcpp::Node
 {
 public:
@@ -32,15 +28,17 @@ public:
   : Node("cmd_vel_publisher")
   {
     publisher_ = create_publisher<geometry_msgs::msg::TwistStamped>("/cmd_vel", 10);
-    timer_ = create_wall_timer(100ms, std::bind(&CmdVelPublisher::timer_callback, this));
+    timer_ = create_wall_timer(100ms, std::bind(&CmdVelPublisher::timer_callback, this)); //trigger timer_callback() every 100ms
 
   }
 
 private:
-  void timer_callback()
+  void timer_callback() //send velocity commands to the robot
   {
     geometry_msgs::msg::TwistStamped msg;
-    msg.twist.linear.x = 0.2;
+    msg.header.stamp = now();
+    msg.header.frame_id = "base_link";
+    msg.twist.linear.x = 0.2;  //set the linear speed to 0.2 m/s
     msg.twist.angular.z = 0.0;
 
     publisher_->publish(msg);

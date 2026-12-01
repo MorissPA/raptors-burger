@@ -32,11 +32,11 @@ public:
   {
     double vx = msg->twist.twist.linear.x;
     double vy = msg->twist.twist.linear.y;
-    double linear_speed_ms = std::hypot(vx, vy);
-    double linear_speed_kmh = linear_speed_ms * 3.6;
+    double linear_speed_ms = std::hypot(vx, vy); //calculate the speed in m/s
+    double linear_speed_kmh = linear_speed_ms * 3.6; //calculate the km/h 
 
     RCLCPP_INFO(
-      get_logger(), "Speed: %.3f km/h ", linear_speed_kmh
+      get_logger(), "Speed: %.3f km/h ", linear_speed_kmh //log the speed onto the console
     );
     
   }
